@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menú de Activos Fijos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      /* Estilo base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+  
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+  
+      canvas#background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        background-color: #001f3f;
+      }
+  
+      /* ==== Menú horizontal ==== */
+      nav.menu {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 15px;
+        background-color: rgba(0, 0, 0, 0.5);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+  
+      nav.menu a {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1rem;
+      }
+  
+      nav.menu a:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+  
+      header {
+        font-size: 3.5em;
+        color: white;
+        margin-top: 80px;
+        text-align: center;
+      }
+  
+      .container {
+        position: relative;
+        top: 30%;
+        transform: translateY(-50%);
+        text-align: center;
+        padding: 30px;
+      }
+  
+      footer {
+        margin-top: 30px;
+        color: #ccc;
+        font-size: 0.9em;
+        text-align: center;
+      }
+
+/* === MENÚ BASE === */
+nav.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+/* Botón hamburguesa a la izquierda */
+.menu-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* Contenedor central del menú */
+.menu-collapsible {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Enlaces */
+.menu-links {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.menu-links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.menu-links a:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* === RESPONSIVE (móvil) === */
+@media (max-width: 768px) {
+  nav.menu {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 5px;
+  }
+
+  .menu-toggle {
+    align-self: flex-start;
+  }
+
+  .menu-collapsible {
+    display: none;
+    width: 100%;
+  }
+
+  nav.menu.open .menu-collapsible {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 0 0 10px 10px;
+    margin-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .menu-links {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .menu-links a {
+    width: 90%;
+    justify-content: center;
+    font-size: 1rem;
+    padding: 8px 12px;
+  }
+
+}
+.container {
+  margin-top: 100px; /* 👈 Esto evita que el menú tape el contenido */
+  text-align: center;
+  padding: 30px;
+}
+
+.logout {
+  position: absolute; /* fuera del flujo */
+  top: 10px;          /* separación del borde superior */
+  right: 10px;         /* separación del borde izquierdo */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(203, 199, 199, 0.2);
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 1000;      /* por encima del menú */
+  transition: background 0.3s ease;
+}
+
+.logout:hover {
+  background: rgba(203, 199, 199, 0.4);
+}
+
+    </style>
+  </head>
+  <body>
+  
+    <canvas id="background"></canvas>
+  
+   <nav class="menu" role="navigation" aria-label="Menú principal">
+  <!-- Botón Hamburguesa a la izquierda -->
+  <button class="menu-toggle" aria-label="Abrir menú">
+    <i class="fas fa-bars"></i>
+  </button>
+
+<a href="logout.php" class="logout" title="Cerrar sesión">
+    <img src="icono/cerrar.png" alt="Cerrar sesión" width="22" height="22" style="vertical-align: middle; margin-right: 6px;">
+  </a>
+
+
+
+  <!-- Enlaces (centrado o colapsable) -->
+  <div class="menu-collapsible">
+    <div class="menu-links">
+      <a href="rubro.html">
+        <img src="icono/activos.png" alt="Rubro" width="22"> Rubro Activos
+      </a>
+      <a href="ver_rubros.php">
+        <img src="icono/ver.png" alt="Ver Rubros" width="22"> Rubros Registrados
+      </a>
+      <a href="tabla_activos.php">
+        <img src="icono/registros.png" alt="Registro" width="22"> Registro Activos
+      </a>
+    <!--   <a href="depreciacion.php">
+        <img src="icono/actualizar.png" alt="Depreciación" width="22"> Actualización y Depreciación
+      </a>
+    </div> -->
+  </div>
+</nav>
+
+
+    <div class="container">
+      <header>Activos Fijos</header>
+      <footer>&copy; 2025 Sistema de Activos Fijos</footer>
+    </div>
+  
+
+  <script>
+    // ==== ANIMACIÓN DE PARTÍCULAS ====
+    const canvas = document.getElementById('background');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const maxDistance = 120;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.radius = 3;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+        gradient.addColorStop(0, 'rgba(41, 128, 185, 1)');
+        gradient.addColorStop(1, 'rgba(41, 128, 185, 0)');
+        ctx.fillStyle = gradient;
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.floor((width + height) / 10);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          let dx = particles[i].x - particles[j].x;
+          let dy = particles[i].y - particles[j].y;
+          let dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDistance) {
+            let alpha = 1 - dist / maxDistance;
+            ctx.strokeStyle = `rgba(52, 152, 219, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+
+    function init() {
+      resizeCanvas();
+      createParticles();
+      animate();
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    init();
+  </script>
+ <script>
+  const toggleButton = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.menu');
+
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+</script>
+
+
+</body>
+</html>

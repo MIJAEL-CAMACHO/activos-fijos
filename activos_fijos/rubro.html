@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registro de Rubro de Activos Fijos</title>
+  <style>
+  html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: transparent; /* Sin fondo sólido */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* Para que el z-index funcione */
+  min-height: 100vh;
+  background: transparent;
+}
+
+canvas#background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  display: block;
+  background-color: #001f3f; /* Azul marino detrás de partículas */
+}
+
+h2 {
+  color: #fff;
+  font-size: 2.2em;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+form {
+  background-color: rgba(225, 225, 225, 0.148);
+  backdrop-filter: blur(8px);
+  padding: 20px 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(213, 213, 213, 0.15);
+  width: 300px;
+  max-width: 40vw;
+  color: rgb(255, 254, 254);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 5px;
+  margin-top: 1px;
+  border: none;
+  border-radius: 19px;
+  background-color: rgba(0, 0, 0, 0.122);
+  color: rgba(255, 255, 255, 0.761);
+  font-size: 1em;
+}
+
+select#depreciacion option {
+  background-color: #080808; /* fondo oscuro */
+  color: #f0f0f0;            /* texto gris claro */
+  padding: 8px;
+}
+
+select#depreciacion option:checked {
+  background-color: #00070e;
+  color: #ffffff;
+}
+
+button.guardar, button.cancelar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  padding: 4px 0px;
+  font-size: 1.1em;
+  font-weight: 100;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  color: white;
+  user-select: none;
+  width: 42%;
+}
+
+button.guardar {
+  background: linear-gradient(135deg, #ffffff1b, #1e7e34);
+}
+
+button.guardar:hover {
+  background: linear-gradient(135deg, #1e7e34, #155724);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+button.cancelar {
+  background: linear-gradient(135deg, #ffffff1f, #a71d2a);
+}
+
+button.cancelar:hover {
+  background: linear-gradient(135deg, #a71d2a, #7f141f);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+.btn-logout {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: rgba(203, 199, 199, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  z-index: 10;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-logout:hover {
+  background: rgba(203, 199, 199, 0.4);
+}
+
+/* MEDIA QUERY para dispositivos con ancho máximo de 480px (móviles) */
+@media (max-width: 480px) {
+  form {
+    width: 90vw;       /* usa casi todo el ancho */
+    max-width: none;   /* sin límite máximo */
+    padding: 15px 20px;
+  }
+
+  h2 {
+    font-size: 1.6em;  /* más pequeño para móviles */
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-size: 0.9em;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+
+  button.guardar,
+  button.cancelar {
+    width: 100%;       /* botones a toda la línea */
+    margin-top: 10px;
+    flex: none;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <a href="index.html" class="btn-logout" title="Cerrar sesión">
+    <img src="icono/cerrar.png" alt="Cerrar sesión" width="24" height="24" left="50 px" />
+  </a>
+
+  <canvas id="background"></canvas>
+
+  <h2>REGISTRO DE RUBRO DE ACTIVOS FIJOS</h2>
+  
+  <form action="php/rubro.php" method="POST">
+    <label for="id">Identificador:</label>
+    <input type="number" id="id" name="id" readonly>
+
+    <label for="nombre">Nombre de Rubro:</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="depreciacion">Sujeto a Depreciación:</label>
+    <select id="depreciacion" name="depreciacion" required>
+      <option value="SI">SI</option>
+      <option value="NO">NO</option>
+    </select>
+
+    <label for="vida">Vida Útil (años):</label>
+    <input type="number" id="vida" name="vida" required>
+
+    <button type="submit" class="guardar">
+      <img src="icono/GUARDAR.png" alt="Guardar" width="20" height="20" style="vertical-align: middle; margin-right: 8px;">
+      Guardar
+    </button>
+    
+    <button type="reset" class="cancelar">
+      <img src="icono/CANCELAR.png" alt="Cancelar" width="20" height="20" style="vertical-align: middle; margin-right: 8px;">
+      Cancelar
+    </button>
+    
+  </form>
+  
+
+  <script>
+    // ==== ANIMACIÓN DE PARTÍCULAS ====
+    const canvas = document.getElementById('background');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const maxDistance = 120;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.radius = 3;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+        gradient.addColorStop(0, 'rgba(41, 128, 185, 1)');
+        gradient.addColorStop(1, 'rgba(41, 128, 185, 0)');
+        ctx.fillStyle = gradient;
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.floor((width + height) / 10);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          let dx = particles[i].x - particles[j].x;
+          let dy = particles[i].y - particles[j].y;
+          let dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDistance) {
+            let alpha = 1 - dist / maxDistance;
+            ctx.strokeStyle = `rgba(52, 152, 219, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+
+    function init() {
+      resizeCanvas();
+      createParticles();
+      animate();
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    init();
+  </script>
+ <script>
+document.getElementById('btnCargarDesdeBD').addEventListener('click', function () {
+  fetch('php/get_rubros.php') // Este archivo lo crearás ahora
+    .then(response => response.json())
+    .then(data => {
+      const tablaBody = document.querySelector('#tablaRubros tbody');
+      tablaBody.innerHTML = '';
+
+      if (data.length === 0) {
+        tablaBody.innerHTML = '<tr><td colspan="4">No hay rubros en la base de datos</td></tr>';
+        return;
+      }
+
+      data.forEach(rubro => {
+        const fila = document.createElement('tr');
+        fila.innerHTML = `
+          <td>${rubro.id}</td>
+          <td>${rubro.nombre}</td>
+          <td>${rubro.depreciacion}</td>
+          <td>${rubro.vida}</td>
+        `;
+        tablaBody.appendChild(fila);
+      });
+    })
+    .catch(error => {
+      console.error('Error al cargar rubros desde la base de datos:', error);
+      alert('Hubo un error al intentar cargar los rubros.');
+    });
+});
+</script>
+<script>
+  // localStorage.setItem("ultimoIdRubro", 0);
+  // Cargar el último ID desde localStorage, si existe
+  let ultimoId = localStorage.getItem("ultimoIdRubro") || 0;
+  
+  // Mostrar el ID actual en el campo
+  document.getElementById("id").value = parseInt(ultimoId) + 1;
+  
+  // Cuando el usuario haga clic en Guardar
+  document.querySelector(".guardar").addEventListener("click", function() {
+    // Incrementar el contador solo cuando se guarda
+    ultimoId++;
+    localStorage.setItem("ultimoIdRubro", ultimoId);
+    document.getElementById("id").value = ultimoId;
+  });
+  
+  // Cuando el usuario haga clic en Cancelar (se regenera el ID pero no aumenta)
+  document.querySelector(".cancelar").addEventListener("click", function() {
+    document.getElementById("id").value = parseInt(ultimoId) + 1;
+  });
+  </script>
+  
+  
+</body>
+</html>

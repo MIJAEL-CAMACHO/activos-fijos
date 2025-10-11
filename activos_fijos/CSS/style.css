@@ -1,0 +1,108 @@
+/* ===================== ESTILOS ADICIONALES ===================== */
+
+/* H2 más llamativo */
+h2 {
+    font-size: 28px;
+    color: #333;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+h2 small {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Botones más visibles */
+.nuevo-btn {
+    transition: background 0.3s, transform 0.2s;
+}
+.nuevo-btn:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+}
+
+/* Tabla mejorada */
+.tabla-activos {
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    background: #fff;
+    opacity: 1; /* Hacemos la tabla más visible */
+}
+.tabla-activos th {
+    background-color: #007bff;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.tabla-activos td {
+    transition: background 0.2s;
+}
+.tabla-activos tr:hover td {
+    background-color: #f1f1f1;
+}
+
+/* Scroll de tabla más elegante */
+.tabla-activos::-webkit-scrollbar {
+    width: 10px;
+}
+.tabla-activos::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 5px;
+}
+.tabla-activos::-webkit-scrollbar-track {
+    background: #eee;
+    border-radius: 5px;
+}
+
+/* Formulario centrado y responsive */
+#nuevo-activo-form {
+    max-width: 350px;
+    width: 100%;
+    padding: 20px;
+}
+#nuevo-activo-form button {
+    transition: background 0.3s, transform 0.2s;
+}
+#nuevo-activo-form button:hover {
+    background-color: #218838;
+    transform: scale(1.02);
+}
+
+/* Inputs y labels más legibles */
+#nuevo-activo-form label {
+    font-size: 13px;
+    color: #333;
+}
+#nuevo-activo-form input {
+    font-size: 14px;
+}
+
+/* Mensaje de depuración */
+.debug-msg {
+    font-size: 14px;
+    color: #a94442;
+    background-color: #f2dede;
+    border: 1px solid #ebccd1;
+}
+
+/* Link de cerrar formulario */
+#nuevo-activo-form a.cerrar-formulario:hover {
+    background-color: #c82333;
+    transform: scale(1.1);
+    transition: transform 0.2s, background 0.2s;
+}
+
+/* Formularios y select más estilizados */
+select, input[type="text"], input[type="number"], input[type="date"] {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+select:focus, input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+    outline: none;
+}
